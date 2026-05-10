@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenangan Rifki & Anisa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="heart-loader">
+      <i class="fas fa-heart"></i>
+      <i class="fas fa-heart"></i>
+    </div>
+    <p>Memuat kenangan Rifki & Anisa...</p>
+  </div>
+
+  <!-- Main -->
+  <div class="container" id="mainContent">
+    <!-- Nav kecil -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-heart"><i class="fas fa-heart"></i></span>
+        <span>Rifki ✦ Anisa</span>
+      </div>
+      <nav class="nav">
+        <a href="#hero" class="nav-link">Beranda</a>
+        <a href="#story" class="nav-link">Cerita</a>
+        <a href="#gallery" class="nav-link">Galeri</a>
+        <a href="#music" class="nav-link">Musik</a>
+        <a href="#messages" class="nav-link">Ucapan</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="profile-hero" id="hero">
+      <div class="profile-bg">
+        <div class="profile-overlay"></div>
+        <div class="floating-hearts" aria-hidden="true"></div>
+      </div>
+
+      <div class="profile-content">
+        <div class="couple-photo" aria-label="Foto pasangan">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=420&h=540&fit=crop&crop=face"
+            alt="Rifki & Anisa"
+          />
+          <div class="photo-frame" aria-hidden="true"><i class="fas fa-heart"></i></div>
+        </div>
+
+        <div class="couple-info">
+          <h1 class="couple-name">
+            Rifki <span class="heart-big">💛</span> Anisa
+            <div class="status-ring">
+              <div class="status-dot"></div>
+              <span>Together Forever</span>
+            </div>
+          </h1>
+
+          <p class="love-story">
+            Sejak <strong>240925</strong>, kita saling menemani dalam suka dan duka.
+            <br>
+            <span class="highlight">"Cinta kita tumbuh—hari demi hari."</span>
+          </p>
+
+          <div class="stats" role="list" aria-label="Statistik kenangan">
+            <div class="stat" role="listitem">
+              <span class="number" data-target="2">0</span>
+              <span class="label">Tahun Bersama</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="number" data-target="365">0</span>
+              <span class="label">Hari Bahagia</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="number" data-target="999">0</span>
+              <span class="label">Kenangan</span>
+            </div>
+          </div>
+
+          <div class="anniversary-countdown" id="countdownCard">
+            <h4><i class="fas fa-birthday-cake"></i> Anniversary Berikutnya</h4>
+            <div id="countdown" class="countdown" aria-label="Countdown"></div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-scroll="#gallery">
+              <i class="fas fa-images"></i> Lihat Galeri
+            </button>
+            <button class="btn btn-ghost" type="button" data-scroll="#music">
+              <i class="fas fa-music"></i> Putar Musik
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section class="section" id="story">
+      <h2 class="section-title"><i class="fas fa-clock"></i> Journey Kita</h2>
+      <div class="timeline">
+        <article class="timeline-item left">
+          <div class="timeline-content">
+            <div class="date">Awal Ketemu</div>
+            <h3>Mulai dari Pandangan</h3>
+            <p>Yang tadinya biasa, jadi terasa istimewa sejak pertama kali saling kenal.</p>
+          </div>
+        </article>
+        <article class="timeline-item right">
+          <div class="timeline-content">
+            <div class="date">Bersama</div>
+            <h3>Menguat Lewat Waktu</h3>
+            <p>Setiap hari kita belajar: cinta itu hadir dengan cara saling menjaga.</p>
+          </div>
+        </article>
+        <article class="timeline-item left">
+          <div class="timeline-content">
+            <div class="date">Anniversary</div>
+            <h3>Merayakan Kita</h3>
+            <p>Hari ini untuk mengingat: kita bukan kebetulan, tapi pilihan.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <h2 class="section-title"><i class="fas fa-images"></i> Galeri Kenangan</h2>
+
+      <!-- Admin controls (local only, via browser storage) -->
+      <div class="gallery-admin" aria-label="Kontrol galeri">
+        <div class="gallery-admin-title">
+          <i class="fas fa-gear"></i> Kelola Galeri (Tambah/Hapus)
+        </div>
+
+        <div class="gallery-admin-form">
+          <label>
+            <span>Judul foto</span>
+            <input id="galTitle" type="text" placeholder="Contoh: Liburan Romantis" />
+          </label>
+          <label>
+            <span>URL gambar</span>
+            <input id="galImage" type="url" placeholder="https://..." />
+          </label>
+          <button class="btn btn-primary" id="addGal" type="button">
+            <i class="fas fa-plus"></i> Tambah
+          </button>
+        </div>
+
+
+        <p class="gallery-admin-hint">
+          Data galeri tersimpan di browser (localStorage). Galeri bisa ditambah & dihapus dari halaman ini.
+        </p>
+      </div>
+
+    <div class="swiper gallery-swiper" id="gallerySwiper">
+        <div class="swiper-wrapper" id="galleryWrapper">
+          <!-- Slides injected by JS -->
+        </div>
+      
+        <div class="gallery-admin-list" id="galleryAdminList" aria-label="Daftar foto"></div>
+
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
+
+
+    <!-- Music -->
+    <section class="section" id="music">
+      <h2 class="section-title"><i class="fas fa-music"></i> Musik Untuk Kita</h2>
+
+      <div class="music-section">
+        <div class="music-card">
+          <div class="music-choices" aria-label="Pilihan lagu">
+            <button class="btn-music-choice" type="button" data-track="0">Hidup untukmu</button>
+            <button class="btn-music-choice" type="button" data-track="1">Kasih Putih</button>
+            <button class="btn-music-choice" type="button" data-track="2">Meski Takkan Selalu Indah</button>
+
+          </div>
+
+          <div class="music-visualizer" aria-hidden="true">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+
+          <div class="music-meta">
+            <i class="fas fa-headphones music-icon" aria-hidden="true"></i>
+            <h3 id="musicTitle">Cinta yang Tumbuh</h3>
+            <p id="musicArtist">Judul bebas melambangkan cinta •</p>
+          </div>
+
+          <div class="progress-bar" aria-label="Progress musik">
+            <div class="progress" id="musicProgress"></div>
+          </div>
+
+          <div class="music-controls">
+            <button class="music-btn" id="prevBtn" type="button" aria-label="Sebelumnya">
+              <i class="fas fa-backward"></i>
+            </button>
+            <button class="music-btn play" id="playBtn" type="button" aria-label="Putar/Pause">
+              <i class="fas fa-play"></i>
+            </button>
+            <button class="music-btn" id="nextBtn" type="button" aria-label="Berikutnya">
+              <i class="fas fa-forward"></i>
+            </button>
+            <button class="music-btn" id="volBtn" type="button" aria-label="Volume">
+              <i class="fas fa-volume-up"></i>
+            </button>
+          </div>
+
+          <audio id="bgMusic" preload="metadata" loop>
+            <!-- Ganti dengan link lagu kamu kalau punya -->
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quotes -->
+    <section class="section quote-section" id="quotes">
+      <h2 class="section-title"><i class="fas fa-quote-left"></i> Kata-Kata Kita</h2>
+      <div class="quote-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide quote-slide">
+            <blockquote>"Aku memilih kamu—setiap hari."</blockquote>
+            <cite>- Rifki</cite>
+          </div>
+          <div class="swiper-slide quote-slide">
+            <blockquote>"Kamu rumahku, bahkan saat dunia jauh."</blockquote>
+            <cite>- Anisa</cite>
+          </div>
+          <div class="swiper-slide quote-slide">
+            <blockquote>"Cinta kita bukan cerita selesai, tapi perjalanan panjang."</blockquote>
+            <cite>- Kalian berdua</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Messages / Guestbook (preview only) -->
+    <section class="section" id="messages">
+      <h2 class="section-title"><i class="fas fa-comments"></i> Ucapan Untuk Kita</h2>
+      <div class="guestbook">
+        <div class="message">
+          <div class="message-author">Bestie</div>
+          <p>Semoga kalian tetap saling menjaga, sampai kapanpun.</p>
+        </div>
+        <div class="message">
+          <div class="message-author">Teman</div>
+          <p>Kalau cinta punya tempat, itu ada di kalian berdua.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <i class="fas fa-lock"></i>
+        Bagian ini tinggal kamu kembangkan jadi guestbook sungguhan (pakai form & backend) kalau mau.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><i class="fas fa-heart"></i> Dibuat untuk kenangan Rifki & Anisa</p>
+      <p>© <span id="year"></span> • <a href="#hero" class="footer-link">Kembali ke atas</a></p>
+    </footer>
+  </div>
+
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
